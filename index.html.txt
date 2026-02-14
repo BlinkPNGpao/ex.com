@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja do Bello KCM</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom, #cce7ff, #99d6ff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      width: 100%;
+      background-color: #0099ff;
+      color: white;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      padding: 20px 0;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+
+    .mini-fundo {
+      background-color: rgba(255,255,255,0.9);
+      width: 90%;
+      max-width: 600px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      padding: 30px;
+      margin: 30px 0;
+      position: relative;
+    }
+
+    .characters {
+      position: absolute;
+      top: -60px;
+      left: 20px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .characters img {
+      width: 60px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .checkout {
+      margin-top: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    select, input {
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: 1px solid #007acc;
+    }
+
+    button {
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: none;
+      background-color: #0099ff;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .tag {
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .error {
+      color: red;
+      font-weight: bold;
+    }
+
+    .success {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>Loja do Bello KCM</header>
+
+<div class="mini-fundo">
+  <div class="characters">
+    <img src="https://i.imgur.com/I6yJq5h.png" alt="Steve com espada">
+    <img src="https://i.imgur.com/6v2Q9Zr.png" alt="Alex com espada">
+  </div>
+
+  <div class="checkout">
+    <label>Escolha o produto:</label>
+    <select id="product">
+      <option value="VIP">VIP - R$29,00 <span class="tag">&5&lVIP</span></option>
+      <option value="BLK">BLK - R$23,00 <span class="tag">&b&lBLK</span></option>
+      <option value="PLUS">PLUS+ - R$12,99 <span class="tag">&b&lPLUS+</span></option>
+      <option value="2025">2025 - R$12,00 <span class="tag">&f&l2025</span></option>
+    </select>
+
+    <label>Digite o cupom:</label>
+    <input type="text" id="coupon" placeholder="Digite seu cupom">
+    <button onclick="applyCoupon()">Aplicar Cupom</button>
+
+    <div class="price" id="price">Preço: R$0,00</div>
+    <div id="message"></div>
+    <button onclick="pay()">Pagar</button>
+  </div>
+</div>
+
+<script>
+  const products = {
+    VIP: 29.00,
+    BLK: 23.00,
+    PLUS: 12.99,
+    2025: 12.00
+  };
+
+  const validCoupons = ["BLK10", "ADI10", "STAFF10", "CUPOM10"];
+  let currentPrice = 0;
+
+  const productSelect = document.getElementById('product');
+  const priceDiv = document.getElementById('price');
+  const messageDiv = document.getElementById('message');
+
+  function updatePrice() {
+    const prod = productSelect.value;
+    currentPrice = products[prod];
+    priceDiv.textContent = `Preço: R$${currentPrice.toFixed(2)}`;
+    messageDiv.textContent = '';
+  }
+
+  function applyCoupon() {
+    const coupon = document.getElementById('coupon').value.toUpperCase();
+    const prod = productSelect.value;
+    if(validCoupons.includes(coupon)){
+      currentPrice = products[prod] * 0.9; // 10% de desconto
+      priceDiv.textContent = `Preço com desconto: R$${currentPrice.toFixed(2)}`;
+      messageDiv.textContent = 'Cupom aplicado com sucesso!';
+      messageDiv.className = 'success';
+    } else {
+      messageDiv.textContent = 'Cupom inválido!';
+      messageDiv.className = 'error';
+      currentPrice = products[prod];
+      priceDiv.textContent = `Preço: R$${currentPrice.toFixed(2)}`;
+    }
+  }
+
+  function pay() {
+    alert(`Pagamento simulado: R$${currentPrice.toFixed(2)}`);
+  }
+
+  productSelect.addEventListener('change', updatePrice);
+  updatePrice();
+</script>
+
+</body>
+</html>
